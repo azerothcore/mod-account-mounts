@@ -35,7 +35,7 @@ namespace
         {SPELL_APPRENTICE_RIDING, RIDING_RANK_APPRENTICE},
     }};
 
-    // Mount spell -> Riding rank, from the item that teaches it or from spell_required.
+    // Mount spell -> Riding rank, from the items that teach it or from spell_required.
     // Built once at startup and read-only afterwards.
     std::unordered_map<uint32, uint32> ridingRankByMount;
 
@@ -43,7 +43,8 @@ namespace
     {
         ridingRankByMount.clear();
 
-        // Mount spells carry no Riding requirement; the item that teaches them does.
+        // Mount spells carry no Riding requirement; their items do. The highest wins: the old
+        // Black War mount items still say 75 for a 100% mount.
         for (auto const& [itemId, itemTemplate] : *sObjectMgr->GetItemTemplateStore())
         {
             if (itemTemplate.RequiredSkill != SKILL_RIDING)
@@ -56,7 +57,7 @@ namespace
 
                 auto [itr, inserted] = ridingRankByMount.try_emplace(uint32(itemSpell.SpellId), itemTemplate.RequiredSkillRank);
                 if (!inserted)
-                    itr->second = std::min(itr->second, itemTemplate.RequiredSkillRank);
+                    itr->second = std::max(itr->second, itemTemplate.RequiredSkillRank);
             }
         }
 
@@ -205,7 +206,7 @@ public:
                     if (!sSpell || sSpell->Effect[0] != SPELL_EFFECT_APPLY_AURA || sSpell->EffectApplyAuraName[0] != SPELL_AURA_MOUNTED)
                         continue;
 
-                    // The core casts a known mount without checking Riding, so only share what this character could learn itself.
+                    // The core casts a known mount without checking Riding, so only share what this character's Riding allows.
                     if (requireRidingSkill && pPlayer->GetSkillValue(SKILL_RIDING) < GetRequiredRidingRank(sSpellMgr->AssertSpellInfo(i)))
                         continue;
 
