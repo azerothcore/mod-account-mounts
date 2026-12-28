@@ -28,3 +28,13 @@ Account.Mounts.LimitRace = 1
 # 1 = will enforce the limit.
 
 Account.Mounts.LimitClass = 1
+
+# Require the riding skill for each mount? (1: true | 0: false)
+# 0 = will share every mount, whatever the character's riding skill.
+# 1 = will only share a mount the character has the riding skill for. The
+#     rank is the one on the item that teaches the mount (RequiredSkillRank),
+#     or for mounts no item teaches, the riding spell in spell_required, or
+#     else the mount's speed. The skill is checked at login, so a character
+#     that trains riding gets the mounts at the next login.
+
+Account.Mounts.RequireRidingSkill = 1
