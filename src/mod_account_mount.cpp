@@ -1,5 +1,6 @@
 #include "Chat.h"
 #include "Config.h"
+#include "DatabaseEnv.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include <set>         // Required for std::set             -- might be redundant
